@@ -1,0 +1,115 @@
+{
+ "lesson": "l004",
+ "items": [
+  {
+   "id": 301,
+   "en": "Where is the train station?",
+   "fa": "ایستگاه قطار کجاست؟",
+   "emoji": "🧭",
+   "topic": 0,
+   "lesson": "l004",
+   "category": "آدرس‌پرسی و حمل‌ونقل",
+   "color": "#0b7285"
+  },
+  {
+   "id": 302,
+   "en": "I want a ticket to Shiraz.",
+   "fa": "یک بلیت به شیراز می‌خواهم.",
+   "emoji": "🧭",
+   "topic": 0,
+   "lesson": "l004",
+   "category": "آدرس‌پرسی و حمل‌ونقل",
+   "color": "#0b7285"
+  },
+  {
+   "id": 303,
+   "en": "How far is the airport?",
+   "fa": "فرودگاه چقدر دور است؟",
+   "emoji": "🧭",
+   "topic": 0,
+   "lesson": "l004",
+   "category": "آدرس‌پرسی و حمل‌ونقل",
+   "color": "#0b7285"
+  },
+  {
+   "id": 304,
+   "en": "I have a reservation.",
+   "fa": "من رزرو دارم.",
+   "emoji": "🧭",
+   "topic": 0,
+   "lesson": "l004",
+   "category": "آدرس‌پرسی و حمل‌ونقل",
+   "color": "#0b7285"
+  },
+  {
+   "id": 305,
+   "en": "Turn left at the corner.",
+   "fa": "سر چهارراه به چپ بپیچید.",
+   "emoji": "🧭",
+   "topic": 0,
+   "lesson": "l004",
+   "category": "آدرس‌پرسی و حمل‌ونقل",
+   "color": "#0b7285"
+  },
+  {
+   "id": 306,
+   "en": "Is this seat free?",
+   "fa": "این صندلی خالی است؟",
+   "emoji": "🧭",
+   "topic": 0,
+   "lesson": "l004",
+   "category": "آدرس‌پرسی و حمل‌ونقل",
+   "color": "#0b7285"
+  },
+  {
+   "id": 307,
+   "en": "My flight is delayed.",
+   "fa": "پرواز من تأخیر دارد.",
+   "emoji": "🧭",
+   "topic": 0,
+   "lesson": "l004",
+   "category": "آدرس‌پرسی و حمل‌ونقل",
+   "color": "#0b7285"
+  },
+  {
+   "id": 308,
+   "en": "I lost my passport.",
+   "fa": "پاسپورتم را گم کرده‌ام.",
+   "emoji": "🧭",
+   "topic": 0,
+   "lesson": "l004",
+   "category": "آدرس‌پرسی و حمل‌ونقل",
+   "color": "#0b7285"
+  },
+  {
+   "id": 309,
+   "en": "Can you take a photo of us?",
+   "fa": "می‌شود از ما عکس بگیرید؟",
+   "emoji": "🧭",
+   "topic": 0,
+   "lesson": "l004",
+   "category": "آدرس‌پرسی و حمل‌ونقل",
+   "color": "#0b7285"
+  },
+  {
+   "id": 310,
+   "en": "The hotel is near the beach.",
+   "fa": "هتل نزدیک ساحل است.",
+   "emoji": "🧭",
+   "topic": 0,
+   "lesson": "l004",
+   "category": "آدرس‌پرسی و حمل‌ونقل",
+   "color": "#0b7285"
+  },
+  {
+   "id": 311,
+   "en": "Have a safe trip!",
+   "fa": "سفر بخیر!",
+   "emoji": "🧭",
+   "topic": 0,
+   "lesson": "l004",
+   "category": "آدرس‌پرسی و حمل‌ونقل",
+   "color": "#0b7285"
+  }
+ ]
+}
