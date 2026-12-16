@@ -1,5 +1,5 @@
-/* eng3000 ver103Meta — exam.js : پکیج‌های مطالعه (تأیید مطالعه)، آزمون از بخش‌های مطالعه‌شده، ثبت نمرات و خلاصه */
-K.studied='eng3000_studied';K.exams='eng3000_exams';
+/* eng3000 ver104Meta — exam.js : پکیج‌های مطالعه (تأیید مطالعه)، آزمون از بخش‌های مطالعه‌شده، ثبت نمرات و خلاصه */
+K.wlearned='eng3000_wlearned';K.studied='eng3000_studied';K.exams='eng3000_exams';
 (function(){
 var shuf=function(a){return a.slice().sort(function(){return Math.random()-.5;});};
 var pc=function(c,t){return t?Math.round(c*100/t):0;};
@@ -12,8 +12,10 @@ Pages.learn=function(el){
   var ofT=function(t){return C.lessons.filter(function(l){return l.t===t;});};
   var first=function(t){var a=ofT(t);return(a.filter(function(l){return l.n>0;})[0]||a[0]||{}).code;};
   if(!nav.l||!C.lessons.some(function(l){return l.code===nav.l&&l.t===nav.t;}))nav.l=first(nav.t);
-  el.innerHTML='<div class="pk" id="tp"></div><div class="pk" id="lp"></div><div class="card tools"><input id="lq" type="search" placeholder="جستجو در انگلیسی و فارسی…"><div class="r2"><select id="ls"><option value="">همه</option><option value="l">یادگرفته‌ها</option><option value="n">جدیدها</option></select><button class="btn3d" id="lr" style="min-height:44px;padding:6px 14px" aria-label="تصادفی">🎲</button></div></div><div id="lh"></div><div id="ll"></div>';
+  el.innerHTML='<div class="pk" id="tp"></div><div class="pk" id="lp"></div><div class="pk" id="md"></div><div class="card tools"><input id="lq" type="search" placeholder="جستجو در انگلیسی و فارسی…"><div class="r2"><select id="ls"><option value="">همه</option><option value="l">یادگرفته‌ها</option><option value="n">جدیدها</option></select><button class="btn3d" id="lr" style="min-height:44px;padding:6px 14px" aria-label="تصادفی">🎲</button></div></div><div id="lh"></div><div id="ll"></div>';
   var cb=document.createElement('button');cb.className='btn3d';cb.style.cssText='width:100%;margin:4px 0 14px';el.appendChild(cb);
+  var WC={};
+  function getWords(code,cb){if(WC[code])return cb(WC[code]);fetch('data/w/'+code+'.json').then(function(r){return r.json();}).then(function(j){WC[code]=j.items||[];cb(WC[code]);}).catch(function(){cb([]);});}
   var cur=function(){return C.lessons.filter(function(l){return l.code===nav.l;})[0]||null;};
   function chips(){
     var S=Store.get(K.studied,[]);
@@ -21,11 +23,22 @@ Pages.learn=function(el){
     $('#lp',el).innerHTML=ofT(nav.t).map(function(l){var col=C.topics[l.t].color;
       return '<button class="pkc'+(l.code===nav.l?' sel':'')+(l.n?'':' soon')+'" data-l="'+l.code+'" style="--c:'+col+'"><span>'+l.emoji+'</span>'+l.name+' <small>'+fa(l.n)+'</small>'+(S.indexOf(l.name)>-1?' ✔':'')+'</button>';}).join('');
     var sc=$('#lp .sel',el);if(sc)$('#lp',el).scrollLeft=sc.offsetLeft-$('#lp',el).clientWidth/2+sc.offsetWidth/2;
+    $('#md',el).innerHTML=[['s','💬 جمله'],['w','🔤 واژه']].map(function(m){return '<button class="pkc'+((nav.m||'s')===m[0]?' sel':'')+'" data-m="'+m[0]+'" style="--c:var(--primary)">'+m[1]+'</button>';}).join('');
     var l=cur();
-    $('#lh',el).innerHTML=l?'<div class="card lh"><b>'+l.emoji+' '+l.name+'</b><span class="muted">'+fa(l.n)+' از '+fa(C.sentencesPerLesson||100)+' جمله</span><div class="bar"><i style="width:'+Math.min(100,l.n)+'%"></i></div></div>':'';
+    $('#lh',el).innerHTML=l?'<div class="card lh"><b>'+l.emoji+' '+l.name+'</b><span class="muted">'+fa(l.n)+' از '+fa(C.sentencesPerLesson||100)+' جمله · '+fa(l.w||0)+' از '+fa(C.wordsPerPack||50)+' واژه</span><div class="bar"><i style="width:'+Math.min(100,l.n)+'%"></i></div></div>':'';
     if(l&&l.n>0){cb.style.display='';cb.textContent=S.indexOf(l.name)>-1?'✅ مطالعه شد (لغو تأیید)':'✔ مطالعه کردم و آموختم';}else cb.style.display='none';
   }
+  function drawW(){
+    var l=cur(),box=$('#ll',el);
+    if(!l||!l.w){box.innerHTML=empty('🚧 واژگان این درس به‌زودی افزوده می‌شود.');return;}
+    getWords(l.code,function(W){
+      var q=$('#lq',el).value.trim().toLowerCase(),st=$('#ls',el).value,wl=Store.get(K.wlearned,[]);
+      var r=W.filter(function(w){var on=wl.indexOf(l.code+':'+w.id)>-1;return(!q||w.en.toLowerCase().indexOf(q)>-1||w.fa.indexOf(q)>-1)&&(!st||(st==='l')===on);});
+      box.innerHTML=r.length?r.map(function(w){var k=l.code+':'+w.id,on=wl.indexOf(k)>-1;return '<div class="card wc" data-k="'+k+'" data-en="'+esc(w.en)+'"><span class="em">'+w.emoji+'</span><div class="wt"><div class="en" dir="ltr">'+esc(w.en)+' <small>'+w.pos+'</small></div><div class="fa">'+esc(w.fa)+'</div></div><button class="ib" data-w="sp" aria-label="تلفظ">🔊</button><button class="ib" data-w="ln" aria-label="یادگرفتم">'+(on?'✅':'☑️')+'</button></div>';}).join(''):empty('موردی پیدا نشد.');
+    });
+  }
   function draw(rand){
+    if(nav.m==='w')return drawW();
     var l=cur(),q=$('#lq',el).value.trim().toLowerCase(),st=$('#ls',el).value,ld=Store.get(K.learned,[]);
     var r=DATA.filter(function(s){return l&&s.lesson===l.code&&(!q||s.en.toLowerCase().indexOf(q)>-1||s.fa.indexOf(q)>-1)&&(!st||(st==='l')===(ld.indexOf(s.id)>-1));});
     if(rand&&r.length)r=[r[Math.floor(Math.random()*r.length)]];
@@ -33,6 +46,9 @@ Pages.learn=function(el){
   }
   function all(){Store.set('eng3000_nav',nav);chips();draw();}
   $('#tp',el).onclick=function(e){var b=e.target.closest('[data-t]');if(!b)return;nav.t=+b.dataset.t;nav.l=first(nav.t);all();};
+  $('#md',el).onclick=function(e){var b=e.target.closest('[data-m]');if(!b)return;nav.m=b.dataset.m;all();};
+  $('#ll',el).addEventListener('click',function(e){var b=e.target.closest('[data-w]');if(!b)return;var c=b.closest('.wc');
+    if(b.dataset.w==='sp')speak(c.dataset.en);else{var on=toggleId(K.wlearned,c.dataset.k);b.textContent=on?'✅':'☑️';if($('#ls',el).value)drawW();}});
   $('#lp',el).onclick=function(e){var b=e.target.closest('[data-l]');if(!b)return;nav.l=b.dataset.l;all();};
   ['lq','ls'].forEach(function(i){$('#'+i,el).oninput=function(){draw();};});
   $('#lr',el).onclick=function(){draw(true);};

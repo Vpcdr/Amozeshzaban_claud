@@ -2,7 +2,7 @@
 var KTG='eng3000_tg';
 function esc2(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function snapshot(){return{app:'eng3000',ver:VER,at:new Date().toISOString(),data:{
-  learned:Store.get(K.learned,[]),favs:Store.get(K.favs,[]),notes:Store.get(K.notes,[]),alarms:Store.get(K.alarms,[]),studied:Store.get(K.studied,[]),exams:Store.get(K.exams,[]),
+  learned:Store.get(K.learned,[]),favs:Store.get(K.favs,[]),notes:Store.get(K.notes,[]),alarms:Store.get(K.alarms,[]),studied:Store.get(K.studied,[]),wlearned:Store.get(K.wlearned,[]),exams:Store.get(K.exams,[]),
   profile:Store.get(K.profile,{}),theme:Store.get(K.theme,'light')}};}
 function backupBlob(){return new Blob([JSON.stringify(snapshot(),null,1)],{type:'application/json'});}
 function backupName(){var d=new Date(),z=function(n){return('0'+n).slice(-2);};return'eng3000-backup-'+d.getFullYear()+z(d.getMonth()+1)+z(d.getDate())+'-'+z(d.getHours())+z(d.getMinutes())+'.json';}
@@ -19,6 +19,7 @@ function mergeBackup(j){
   var A=Store.get(K.alarms,[]),sa={};A.forEach(function(a){sa[a.id]=1;});var aa=0;
   (d.alarms||[]).forEach(function(a){if(!sa[a.id]){A.push(a);aa++;}});rep['آلارم‌ها']=aa;Store.set(K.alarms,A);
   var SS=Store.get(K.studied,[]),ns=uniq(SS.concat(d.studied||[]));rep['پکیج‌های مطالعه‌شده']=ns.length-SS.length;Store.set(K.studied,ns);
+  var WL=Store.get(K.wlearned,[]),nw=uniq(WL.concat(d.wlearned||[]));rep['واژه‌های یادگرفته']=nw.length-WL.length;Store.set(K.wlearned,nw);
   var X=Store.get(K.exams,[]),sx={};X.forEach(function(x){sx[x.id]=1;});var ax=0;(d.exams||[]).forEach(function(x){if(!sx[x.id]){X.push(x);ax++;}});rep['آزمون‌ها']=ax;Store.set(K.exams,X);
   var P=Store.get(K.profile,{});if(!P.name&&d.profile&&d.profile.name){P.name=d.profile.name;Store.set(K.profile,P);rep['پروفایل']=1;}
   return rep;
@@ -39,7 +40,7 @@ Sections.backup=function(el){
   $('#bx',el).onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(backupBlob());a.download=backupName();document.body.appendChild(a);a.click();a.remove();};
   $('#br',el).onchange=function(){var f=this.files[0];if(!f)return;readJSON(f,function(j){
     if(!confirm('داده‌های فعلی با پشتیبان جایگزین شود؟ (برای حفظ داده‌های فعلی از «تجمیع» استفاده کنید)'))return;
-    var d=j.data;Store.set(K.learned,d.learned||[]);Store.set(K.favs,d.favs||[]);Store.set(K.notes,d.notes||[]);Store.set(K.alarms,d.alarms||[]);Store.set(K.studied,d.studied||[]);Store.set(K.exams,d.exams||[]);Store.set(K.profile,d.profile||{});if(d.theme)Store.set(K.theme,d.theme);
+    var d=j.data;Store.set(K.learned,d.learned||[]);Store.set(K.favs,d.favs||[]);Store.set(K.notes,d.notes||[]);Store.set(K.alarms,d.alarms||[]);Store.set(K.studied,d.studied||[]);Store.set(K.wlearned,d.wlearned||[]);Store.set(K.exams,d.exams||[]);Store.set(K.profile,d.profile||{});if(d.theme)Store.set(K.theme,d.theme);
     alert('بازیابی انجام شد.');location.reload();});};
   $('#bt',el).onclick=function(){
     var t=$('#tt',el).value.trim(),c=$('#tc',el).value.trim(),m=$('#bm',el);Store.set(KTG,{token:t,chat:c});
