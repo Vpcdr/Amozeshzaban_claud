@@ -1,4 +1,4 @@
-/* eng3000 ver104Meta — exam.js : پکیج‌های مطالعه (تأیید مطالعه)، آزمون از بخش‌های مطالعه‌شده، ثبت نمرات و خلاصه */
+/* eng3000 ver106Meta — exam.js : پکیج‌های مطالعه (تأیید مطالعه)، آزمون از بخش‌های مطالعه‌شده، ثبت نمرات و خلاصه */
 K.wlearned='eng3000_wlearned';K.studied='eng3000_studied';K.exams='eng3000_exams';
 (function(){
 var shuf=function(a){return a.slice().sort(function(){return Math.random()-.5;});};

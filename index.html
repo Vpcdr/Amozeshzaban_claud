@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>1000 جمله کاربردی انگلیسی</title>
 <link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="theme.css">
 <script>
 /* دروازه قوانین: بدون پذیرش ثبت‌شده، همیشه به terms.html */
@@ -123,6 +124,33 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .pkc small{opacity:.85;font-weight:400;font-size:11px}.pkc.soon{opacity:.55;border-style:dashed}
 .lh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}.lh b{flex:1}.lh .bar{width:100%}
 .wc{display:flex;align-items:center;gap:10px;padding:10px 12px;margin-bottom:10px}.wc .em{font-size:26px}.wt{flex:1;min-width:0}.wc .en{font-size:17px;font-weight:700;text-align:left}.wc .en small{font-size:11px;color:var(--muted);font-weight:400}.wc .fa{color:var(--muted);font-size:14px}
+/* ===== ver106: طرح ۳ — مسیر سفر ===== */
+body{font-family:Vazirmatn,Tahoma,sans-serif}
+.hdr{border-bottom:1px solid var(--border);box-shadow:none}
+.hbtn{background:color-mix(in srgb,var(--headerText) 10%,transparent);box-shadow:none;border-radius:12px}
+.card{box-shadow:0 2px 0 var(--border);border-radius:20px}
+html,body{overflow-x:hidden}body.home{overflow-y:auto;overflow-x:hidden}body.home main{height:auto;display:block;overflow:visible;padding:14px}body.home main>*{margin:0 0 12px}
+.nav{gap:0;padding:8px 6px calc(8px + env(safe-area-inset-bottom));background:var(--card)}
+.nav button{height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:600 11px Vazirmatn,Tahoma,sans-serif;background:none;box-shadow:none;border-radius:12px;color:var(--muted);transform:none;outline:none}
+.nav button span{font-size:11px;line-height:1.3}
+.nav button.on{color:var(--primary);transform:none;outline:none;box-shadow:none;background:color-mix(in srgb,var(--primary) 12%,transparent)}
+.htabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.htabs button{flex:none;border:0;padding:9px 16px;border-radius:20px;background:var(--card);color:var(--muted);font:600 13px Vazirmatn,Tahoma,sans-serif;cursor:pointer}
+.htabs .on{background:var(--c);color:#fff}
+.clk{text-align:center;font-size:12px;color:var(--muted)}
+.ban{color:#fff;border-radius:20px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ban b{display:block;font-size:15px}.ban span{font-size:12px}
+.ban button{border:0;border-radius:12px;padding:10px 16px;background:#fff;color:#1F2A28;font:800 13px Vazirmatn,Tahoma,sans-serif;cursor:pointer}
+.tday{display:flex;align-items:center;gap:10px;padding:10px 14px}.tday div{flex:1}.tday b{display:block;font-size:15px;text-align:left}.tday span{font-size:12px;color:var(--muted)}
+.path{padding:6px 30px 20px}
+.nd{display:flex;align-items:center;gap:14px;height:84px;max-width:100%;border:0;background:none;padding:0;cursor:pointer;text-align:start;font-family:inherit}
+.nd b{font-size:13px;color:var(--cardText)}.nd.lock b{color:var(--muted)}
+.ci{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;color:#fff;transition:transform .08s}
+.nd:active .ci{transform:translateY(4px)}
+.nd.done .ci{background:#2F9E5B;box-shadow:0 6px 0 #1E7541}
+.nd.cur .ci{background:var(--c);box-shadow:0 0 0 8px color-mix(in srgb,var(--c) 25%,var(--bg)),0 6px 0 color-mix(in srgb,var(--c) 60%,#000)}
+.nd.open .ci{background:var(--card);color:var(--c);border:3px solid var(--c);box-shadow:0 5px 0 color-mix(in srgb,var(--c) 40%,var(--bg))}
+.nd.lock .ci{background:#C9D3D0;color:#fff;box-shadow:0 6px 0 #A5B1AD}
 </style>
 </head>
 <body>
@@ -134,9 +162,10 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 </header>
 <main id="view"></main>
 <nav class="nav">
-  <button data-go="home" aria-label="خانه">🏠</button>
-  <button data-go="learn" aria-label="آموزش">📚</button>
-  <button data-go="quiz" aria-label="آزمون">📝</button>
+  <button data-go="home" aria-label="خانه"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg><span>خانه</span></button>
+  <button data-go="learn" aria-label="آموزش"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 21h15"/></svg><span>آموزش</span></button>
+  <button data-go="quiz" aria-label="آزمون"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 9l2 2 4-4M8 16h8"/></svg><span>آزمون</span></button>
+  <button data-go="menu" aria-label="من"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span>من</span></button>
 </nav>
 
 <div class="bd" id="bd"></div>
@@ -156,7 +185,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 
 <script>
 /* ===== هسته مشترک (در گام‌های بعد صفحه‌ها و بخش‌ها به Pages و Sections اضافه می‌شوند) ===== */
-var VER='ver104Meta';
+var VER='ver106Meta';
 var K={terms:'eng3000_terms',theme:'eng3000_theme',learned:'eng3000_learned',favs:'eng3000_favs',notes:'eng3000_notes',profile:'eng3000_profile',license:'eng3000_license'};
 var Store={
   get:function(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}},
@@ -190,7 +219,7 @@ function go(name,back){
 }
 function goBack(){var p=hist.pop();go(p||'home',true);}
 function goHome(){hist=[];go('home',true);}
-document.querySelectorAll('.nav button').forEach(function(b){b.onclick=function(){go(b.dataset.go);};});
+document.querySelectorAll('.nav button').forEach(function(b){b.onclick=function(){if(b.dataset.go==='menu')openMenu();else go(b.dataset.go);};});
 $('#backBtn').onclick=goBack;$('#homeBtn').onclick=goHome;
 
 /* ===== منوی کشویی ===== */
@@ -236,35 +265,36 @@ function wall(){
   '<circle cx="100" cy="100" r="98" fill="url(#wr)"/><circle cx="100" cy="100" r="93" fill="url(#wf)" stroke="#6b4423" stroke-width="2"/>'+t+n+
   '<line id="hh" x1="100" y1="100" x2="100" y2="58" stroke="#2b1d10" stroke-width="6" stroke-linecap="round"/><line id="hm" x1="100" y1="100" x2="100" y2="38" stroke="#2b1d10" stroke-width="4" stroke-linecap="round"/><line id="hs" x1="100" y1="112" x2="100" y2="28" stroke="#c62828" stroke-width="2" stroke-linecap="round"/><circle cx="100" cy="100" r="6" fill="#c62828" stroke="#2b1d10" stroke-width="2"/></svg>';
 }
-/* ===== صفحه خانه (جمع‌وجور، بدون اسکرول) ===== */
+/* ===== صفحه خانه: مسیر سفر (طرح ۳) ===== */
+var TSHORT=['سفر','خرید','کار','سلامت','اجتماعی'];
+function sv(p){return '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';}
+var NI={done:sv('<path d="M6 12l4 4 8-8"/>'),cur:sv('<path d="M12 5l2 5 5 .5-4 3.5 1.3 5L12 16l-4.3 3 1.3-5-4-3.5 5-.5z"/>'),open:sv('<path d="M8 5l11 7-11 7z"/>'),lock:sv('<rect x="6" y="11" width="12" height="9" rx="2"/><path d="M9 11V8a3 3 0 016 0v3"/>')};
 Pages.home=function(el){
-  var tb=[['learn','📚','آموزش','#1e5bb8'],['quiz','📝','آزمون','#1f7a46'],['notes','🗒️','یادداشت','#b24a00'],['favs','⭐','علاقمندی','#8e2aa3']];
-  el.innerHTML=
-   '<div class="card greet2"><b>سلام! 👋</b><span id="moti"></span></div>'+
-   '<div class="clock2">'+wall()+'<div class="ct"><div class="t" id="clk">00:00:00</div><div class="d" id="dfa"></div><div class="g" id="den"></div></div></div>'+
-   '<div class="tabs">'+tb.map(function(t){return '<button class="tab3d" style="--c:'+t[3]+'" data-go="'+t[0]+'" aria-label="'+t[2]+'"><span class="face"><i>'+t[1]+'</i>'+t[2]+'</span></button>';}).join('')+'</div>'+
-   '<div class="card sent" id="today"></div><div class="card" id="prog"></div>';
-  var M=['هر روز یک جمله، یک قدم تا روان صحبت‌کردن.','تمرین کوچک، پیشرفت بزرگ.','امروز هم یک جمله جدید یاد بگیر.'];
-  $('#moti',el).textContent=M[new Date().getDate()%M.length];
-  el.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){go(b.dataset.go);};});
-  var t=$('#today',el);
-  if(DATA.length){
-    var d0=new Date(),doy=Math.floor((d0-new Date(d0.getFullYear(),0,0))/864e5),s=DATA[doy%DATA.length];
-    t.innerHTML='<div class="srow"><div><div class="muted" style="font-size:11px">جمله امروز '+(s.emoji||'💬')+'</div><div class="en" dir="ltr">'+esc(s.en)+'</div><div class="fa">'+esc(s.fa)+'</div></div><div class="ib2"><button class="ib" id="sp" aria-label="تلفظ">🔊</button><button class="ib" id="gl" aria-label="آموزش">📖</button></div></div>';
-    $('#sp',t).onclick=function(){speak(s.en);};
-    $('#gl',t).onclick=function(){Store.set('eng3000_focus',s.id);go('learn');};
-  }else t.innerHTML='<div class="muted">جمله‌ای بارگذاری نشده است.</div>';
-  var L=Store.get(K.learned,[]),n=DATA.length,p=n?Math.round(L.length*100/n):0;
-  $('#prog',el).innerHTML='<div class="stats"><span>📈 پیشرفت: <b>'+p+'%</b></span><span>✔ <b>'+L.length+'</b> از <b>'+n+'</b></span></div><div class="bar"><i style="width:'+p+'%"></i></div>';
+  var C=window.CUR||{topics:[],lessons:[]},S=Store.get(K.studied,[]),t=Store.get('eng3000_ht',0);
+  if(!C.topics[t])t=0;
+  var ls=C.lessons.filter(function(l){return l.t===t;}),cur=null,col=(C.topics[t]||{}).color||'#0b7285';
+  ls.forEach(function(l){if(!cur&&l.n>0&&S.indexOf(l.name)<0)cur=l;});
+  var st=function(l){return S.indexOf(l.name)>-1?'done':l===cur?'cur':l.n>0?'open':'lock';},off=[0,56,96,56,0,56];
+  var ban=cur?'<div class="ban" style="background:'+col+'"><div><b>درس '+fa(ls.indexOf(cur)+1)+': '+cur.name+'</b><span>'+fa(cur.n)+' از '+fa(C.sentencesPerLesson||100)+' جمله</span></div><button data-code="'+cur.code+'">شروع</button></div>'
+   :'<div class="ban" style="background:'+col+'"><div><b>'+(ls.some(function(l){return l.n>0;})?'همه درس‌های موجود این سفر را خوانده‌اید':'درس‌های این سفر به‌زودی اضافه می‌شود')+'</b></div></div>';
+  var td='';
+  if(DATA.length){var d0=new Date(),doy=Math.floor((d0-new Date(d0.getFullYear(),0,0))/864e5),s=DATA[doy%DATA.length];
+    td='<div class="card tday"><div dir="ltr"><b>'+esc(s.en)+'</b><span dir="rtl">'+esc(s.fa)+'</span></div><button class="ib" id="sp" aria-label="تلفظ">🔊</button></div>';
+    window._today=s;}
+  el.innerHTML='<div class="htabs">'+C.topics.map(function(x,i){return '<button class="'+(i===t?'on':'')+'" data-t="'+i+'" style="--c:'+x.color+'">'+TSHORT[i]+'</button>';}).join('')+'</div>'+
+   '<div class="clk"><span id="clk"></span> · <span id="dfa"></span></div>'+ban+td+
+   '<div class="path">'+ls.map(function(l,i){var s2=st(l);return '<button class="nd '+s2+'" style="margin-inline-start:'+off[i%6]+'px;--c:'+col+'" data-code="'+l.code+'" data-st="'+s2+'"><span class="ci">'+NI[s2]+'</span><b>'+l.name+'</b></button>';}).join('')+'</div>';
+  function open(code){Store.set('eng3000_nav',{t:t,l:code,m:'s'});go('learn');}
+  el.querySelectorAll('.htabs button').forEach(function(b){b.onclick=function(){Store.set('eng3000_ht',+b.dataset.t);go('home');};});
+  el.querySelectorAll('.nd').forEach(function(b){b.onclick=function(){if(b.dataset.st==='lock')alert('جمله‌های این درس به‌زودی افزوده می‌شود.');else open(b.dataset.code);};});
+  var bb=$('.ban button',el);if(bb)bb.onclick=function(){open(bb.dataset.code);};
+  var sp=$('#sp',el);if(sp)sp.onclick=function(){speak(window._today.en);};
   function tick(){
     if(!document.body.contains($('#clk')))return clearInterval(iv);
-    var d=new Date(),z=function(x){return String(x).padStart(2,'0');},H=d.getHours()%12,M2=d.getMinutes(),S=d.getSeconds(),
-    r=function(i,a){$(i).setAttribute('transform','rotate('+a+' 100 100)');};
-    r('#hh',H*30+M2/2);r('#hm',M2*6+S/10);r('#hs',S*6);
-    $('#clk').textContent=z(d.getHours())+':'+z(M2)+':'+z(S);
-    var pp={};new Intl.DateTimeFormat('fa-IR-u-ca-persian',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).formatToParts(d).forEach(function(x){pp[x.type]=x.value;});
+    var d=new Date(),z=function(x){return String(x).padStart(2,'0');},pp={};
+    new Intl.DateTimeFormat('fa-IR-u-ca-persian',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).formatToParts(d).forEach(function(x){pp[x.type]=x.value;});
+    $('#clk').textContent=fa(z(d.getHours())+':'+z(d.getMinutes())+':'+z(d.getSeconds()));
     $('#dfa').textContent=pp.weekday+' '+pp.day+' '+pp.month+' '+pp.year;
-    $('#den').textContent=d.toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
   }
   tick();var iv=setInterval(tick,1000);
 };

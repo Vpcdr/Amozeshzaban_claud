@@ -1,5 +1,5 @@
 /* eng3000 ver101Meta — theme.css : 8 themes + 3D tactile style */
-:root,[data-theme="light"]{--bg:#f4f6fb;--bg2:#e6ebf5;--card:#fff;--cardText:#1b2238;--muted:#5b6480;--primary:#4b2e9e;--primaryText:#fff;--accent:#e0a100;--btn:#4b2e9e;--btnText:#fff;--tabBg:#fff;--tabText:#4b2e9e;--border:#d5dbea;--header1:#4b2e9e;--header2:#7a54d6;--headerText:#fff}
+:root,[data-theme="light"]{--bg:#EAF4F1;--bg2:#DCEBE6;--card:#fff;--cardText:#1F2A28;--muted:#44524F;--primary:#0b7285;--primaryText:#fff;--accent:#e0a100;--btn:#0b7285;--btnText:#fff;--tabBg:#fff;--tabText:#0b7285;--border:#D4E3DF;--header1:#fff;--header2:#fff;--headerText:#1F2A28}
 [data-theme="dark"]{--bg:#12141c;--bg2:#1a1e2a;--card:#222737;--cardText:#eef0f7;--muted:#a3abc4;--primary:#f5c242;--primaryText:#1b1500;--accent:#f5c242;--btn:#f5c242;--btnText:#1b1500;--tabBg:#1a1e2a;--tabText:#f5c242;--border:#353c52;--header1:#1a1e2a;--header2:#2b3350;--headerText:#fff}
 [data-theme="green"]{--bg:#eef7ee;--bg2:#dcefdc;--card:#fff;--cardText:#14301a;--muted:#4d6b52;--primary:#1f7a3a;--primaryText:#fff;--accent:#c98a00;--btn:#1f7a3a;--btnText:#fff;--tabBg:#fff;--tabText:#1f7a3a;--border:#c3dfc6;--header1:#1f7a3a;--header2:#3fa35c;--headerText:#fff}
 [data-theme="blue"]{--bg:#eaf4fb;--bg2:#d4e8f6;--card:#fff;--cardText:#0f2a40;--muted:#4a6a85;--primary:#0b5c9e;--primaryText:#fff;--accent:#e07b00;--btn:#0b5c9e;--btnText:#fff;--tabBg:#fff;--tabText:#0b5c9e;--border:#bcd8ec;--header1:#0b5c9e;--header2:#2d8fd6;--headerText:#fff}
@@ -10,7 +10,7 @@
 
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0}
-body{font-family:Tahoma,"Vazirmatn","Segoe UI",sans-serif;background:linear-gradient(180deg,var(--bg),var(--bg2));color:var(--cardText);min-height:100vh;line-height:1.8}
+body{font-family:Vazirmatn,Tahoma,"Segoe UI",sans-serif;background:linear-gradient(180deg,var(--bg),var(--bg2));color:var(--cardText);min-height:100vh;line-height:1.8}
 .card{background:var(--card);color:var(--cardText);border:1px solid var(--border);border-radius:18px;padding:16px;box-shadow:0 6px 18px rgba(0,0,0,.10)}
 .muted{color:var(--muted)}
 
