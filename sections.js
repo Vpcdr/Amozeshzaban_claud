@@ -3,7 +3,7 @@ var KTG='eng3000_tg';
 function esc2(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function snapshot(){return{app:'eng3000',ver:VER,at:new Date().toISOString(),data:{
   learned:Store.get(K.learned,[]),favs:Store.get(K.favs,[]),notes:Store.get(K.notes,[]),alarms:Store.get(K.alarms,[]),studied:Store.get(K.studied,[]),wlearned:Store.get(K.wlearned,[]),exams:Store.get(K.exams,[]),
-  profile:Store.get(K.profile,{}),theme:Store.get(K.theme,'light')}};}
+  game:{xp:Store.get('eng3000_xp',0),streak:Store.get('eng3000_streak',null),srs:Store.get('eng3000_srs',{}),goal:Store.get('eng3000_goal',10)},profile:Store.get(K.profile,{}),theme:Store.get(K.theme,'neon')}};}
 function backupBlob(){return new Blob([JSON.stringify(snapshot(),null,1)],{type:'application/json'});}
 function backupName(){var d=new Date(),z=function(n){return('0'+n).slice(-2);};return'eng3000-backup-'+d.getFullYear()+z(d.getMonth()+1)+z(d.getDate())+'-'+z(d.getHours())+z(d.getMinutes())+'.json';}
 function readJSON(file,cb){var r=new FileReader();r.onload=function(){try{var j=JSON.parse(r.result);if(!j||j.app!=='eng3000'||!j.data)throw 0;cb(j);}catch(e){alert('فایل پشتیبان معتبر نیست.');}};r.readAsText(file);}
@@ -21,14 +21,15 @@ function mergeBackup(j){
   var SS=Store.get(K.studied,[]),ns=uniq(SS.concat(d.studied||[]));rep['پکیج‌های مطالعه‌شده']=ns.length-SS.length;Store.set(K.studied,ns);
   var WL=Store.get(K.wlearned,[]),nw=uniq(WL.concat(d.wlearned||[]));rep['واژه‌های یادگرفته']=nw.length-WL.length;Store.set(K.wlearned,nw);
   var X=Store.get(K.exams,[]),sx={};X.forEach(function(x){sx[x.id]=1;});var ax=0;(d.exams||[]).forEach(function(x){if(!sx[x.id]){X.push(x);ax++;}});rep['آزمون‌ها']=ax;Store.set(K.exams,X);
+  if(d.game){Store.set('eng3000_xp',Math.max(Store.get('eng3000_xp',0),d.game.xp||0));var MS=Store.get('eng3000_srs',{});Object.keys(d.game.srs||{}).forEach(function(k){if(!MS[k])MS[k]=d.game.srs[k];});Store.set('eng3000_srs',MS);var cs=Store.get('eng3000_streak',null);if(d.game.streak&&(!cs||d.game.streak.n>cs.n))Store.set('eng3000_streak',d.game.streak);}
   var P=Store.get(K.profile,{});if(!P.name&&d.profile&&d.profile.name){P.name=d.profile.name;Store.set(K.profile,P);rep['پروفایل']=1;}
   return rep;
 }
 
 Sections.profile=function(el){
   var P=Store.get(K.profile,{}),n=Store.get(K.learned,[]).length;
-  el.innerHTML='<label class="muted">نام کاربر</label><input id="pn" value="'+esc2(P.name||'')+'" placeholder="نام شما"><p>جملات یادگرفته‌شده: <b>'+n+'</b> از <b>'+DATA.length+'</b></p><button class="btn3d" id="ps" style="width:100%">ذخیره</button>';
-  $('#ps',el).onclick=function(){Store.set(K.profile,{name:$('#pn',el).value.trim()});closeModal();};
+  el.innerHTML='<label class="muted">نام کاربر</label><input id="pn" value="'+esc2(P.name||'')+'" placeholder="نام شما"><label class="muted">هدف روزانه (دقیقه)</label><select id="pg">'+[5,10,15,20,30].map(function(m){return '<option'+(m===Store.get('eng3000_goal',10)?' selected':'')+'>'+m+'</option>';}).join('')+'</select><p>جملات یادگرفته‌شده: <b>'+n+'</b> از <b>'+DATA.length+'</b></p><button class="btn3d" id="ps" style="width:100%">ذخیره</button>';
+  $('#ps',el).onclick=function(){Store.set(K.profile,{name:$('#pn',el).value.trim()});Store.set('eng3000_goal',+$('#pg',el).value);closeModal();};
 };
 
 Sections.backup=function(el){
@@ -40,7 +41,7 @@ Sections.backup=function(el){
   $('#bx',el).onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(backupBlob());a.download=backupName();document.body.appendChild(a);a.click();a.remove();};
   $('#br',el).onchange=function(){var f=this.files[0];if(!f)return;readJSON(f,function(j){
     if(!confirm('داده‌های فعلی با پشتیبان جایگزین شود؟ (برای حفظ داده‌های فعلی از «تجمیع» استفاده کنید)'))return;
-    var d=j.data;Store.set(K.learned,d.learned||[]);Store.set(K.favs,d.favs||[]);Store.set(K.notes,d.notes||[]);Store.set(K.alarms,d.alarms||[]);Store.set(K.studied,d.studied||[]);Store.set(K.wlearned,d.wlearned||[]);Store.set(K.exams,d.exams||[]);Store.set(K.profile,d.profile||{});if(d.theme)Store.set(K.theme,d.theme);
+    var d=j.data;Store.set(K.learned,d.learned||[]);Store.set(K.favs,d.favs||[]);Store.set(K.notes,d.notes||[]);Store.set(K.alarms,d.alarms||[]);Store.set(K.studied,d.studied||[]);Store.set(K.wlearned,d.wlearned||[]);Store.set(K.exams,d.exams||[]);Store.set(K.profile,d.profile||{});if(d.game){Store.set('eng3000_xp',d.game.xp||0);if(d.game.streak)Store.set('eng3000_streak',d.game.streak);Store.set('eng3000_srs',d.game.srs||{});Store.set('eng3000_goal',d.game.goal||10);}if(d.theme)Store.set(K.theme,d.theme);
     alert('بازیابی انجام شد.');location.reload();});};
   $('#bt',el).onclick=function(){
     var t=$('#tt',el).value.trim(),c=$('#tc',el).value.trim(),m=$('#bm',el);Store.set(KTG,{token:t,chat:c});

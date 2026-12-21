@@ -25,7 +25,7 @@ function bindCards(root,onChange){
     var c=b.closest('.sc'),id=+c.dataset.id,s=DATA.filter(function(x){return x.id===id;})[0],a=b.dataset.a;
     if(a==='sp')speak(s.en);
     if(a==='fav'){b.textContent=toggleId(K.favs,id)?'⭐':'☆';if(onChange)onChange();}
-    if(a==='ln'){var on=toggleId(K.learned,id);b.classList.toggle('ok',on);b.textContent=on?'✔ یاد گرفتم':'یاد گرفتم';if(onChange)onChange();}
+    if(a==='ln'){var on=toggleId(K.learned,id);if(on&&window.addXP)addXP(1);b.classList.toggle('ok',on);b.textContent=on?'✔ یاد گرفتم':'یاد گرفتم';if(onChange)onChange();}
   });
 }
 var empty=function(t){return '<div class="card muted" style="text-align:center">'+t+'</div>';};

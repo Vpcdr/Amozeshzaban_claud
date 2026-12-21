@@ -48,12 +48,12 @@ Pages.learn=function(el){
   $('#tp',el).onclick=function(e){var b=e.target.closest('[data-t]');if(!b)return;nav.t=+b.dataset.t;nav.l=first(nav.t);all();};
   $('#md',el).onclick=function(e){var b=e.target.closest('[data-m]');if(!b)return;nav.m=b.dataset.m;all();};
   $('#ll',el).addEventListener('click',function(e){var b=e.target.closest('[data-w]');if(!b)return;var c=b.closest('.wc');
-    if(b.dataset.w==='sp')speak(c.dataset.en);else{var on=toggleId(K.wlearned,c.dataset.k);b.textContent=on?'✅':'☑️';if($('#ls',el).value)drawW();}});
+    if(b.dataset.w==='sp')speak(c.dataset.en);else{var on=toggleId(K.wlearned,c.dataset.k);if(on)addXP(1);b.textContent=on?'✅':'☑️';if($('#ls',el).value)drawW();}});
   $('#lp',el).onclick=function(e){var b=e.target.closest('[data-l]');if(!b)return;nav.l=b.dataset.l;all();};
   ['lq','ls'].forEach(function(i){$('#'+i,el).oninput=function(){draw();};});
   $('#lr',el).onclick=function(){draw(true);};
   bindCards($('#ll',el),function(){if($('#ls',el).value)draw();});
-  cb.onclick=function(){var l=cur(),S=Store.get(K.studied,[]),i=S.indexOf(l.name);i>-1?S.splice(i,1):S.push(l.name);Store.set(K.studied,S);chips();};
+  cb.onclick=function(){var l=cur(),S=Store.get(K.studied,[]),i=S.indexOf(l.name);if(i>-1)S.splice(i,1);else{S.push(l.name);addXP(10);}Store.set(K.studied,S);chips();};
   all();
   var f=fid&&$('#c'+fid,el);if(f){f.scrollIntoView({block:'center'});f.classList.add('pulse');}
 };
@@ -94,7 +94,7 @@ Pages.quiz=function(el){
       '<div class="card"><div class="muted">'+s.category+' — ترجمه این جمله کدام است؟</div><div class="qfa">'+esc(s.fa)+'</div>'+o.map(function(x){return '<button class="opt" dir="ltr" data-id="'+x.id+'">'+esc(x.en)+'</button>';}).join('')+'<div id="qf"></div></div>';
       var done=false;
       el.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){
-        if(done)return;done=true;var right=+b.dataset.id===s.id,c=bycat[s.category]||(bycat[s.category]=[0,0]);c[1]++;if(right){c[0]++;ok++;}
+        if(done)return;done=true;var right=+b.dataset.id===s.id,c=bycat[s.category]||(bycat[s.category]=[0,0]);c[1]++;if(right){c[0]++;ok++;addXP(2);}
         el.querySelectorAll('.opt').forEach(function(x){if(+x.dataset.id===s.id)x.classList.add('good');});if(!right)b.classList.add('bad');
         $('#qf',el).innerHTML='<p><b>'+(right?'✅ درست!':'❌ غلط؛ پاسخ درست مشخص شد.')+'</b></p><button class="btn3d" id="qn" style="width:100%">'+(i+1>=Q.length?'🏁 پایان آزمون':'⏭ سوال بعدی')+'</button>';
         $('#qn',el).onclick=function(){i++;ask();};
