@@ -185,12 +185,52 @@ body.home .quick{display:flex}
 .hub{display:grid;gap:12px}.hubc{display:flex;gap:14px;align-items:center;padding:16px;border-radius:20px;background:var(--card);border:1px solid var(--border);color:var(--cardText);font-family:inherit;text-align:start;cursor:pointer}
 .hubc b{display:block;font-size:16px}.hubc small{color:var(--muted);font-size:12px}.hi{font-size:30px}
 .mg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.mt{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 4px;border-radius:18px;background:var(--card);border:1px solid var(--border);color:var(--cardText);font:600 12px Vazirmatn,Tahoma,sans-serif;cursor:pointer}.mt span{font-size:26px}
+/* ===== ver108: توسی با کنتراست بالا — درس‌های ساختاریافته + کارت‌محور ===== */
+body{background:var(--bg)}
+.card{box-shadow:0 1px 0 var(--border)}
+.hdr{border-bottom:1px solid var(--border)}
+body.home main{padding:8px 16px 100px}
+.nav{background:var(--card);border-top:1px solid var(--border)}
+.nav button{color:var(--muted)}
+.nav button.on{color:var(--primary);background:none;box-shadow:inset 0 3px 0 var(--primary);font-weight:800}
+.smp{background:var(--bg2);color:var(--cardText)}
+.htabs button{background:var(--card);color:var(--muted);border:1px solid var(--border)}
+.htabs .on{background:var(--primary);color:var(--primaryText);border-color:var(--primary)}
+.hh{display:flex;justify-content:space-between;align-items:center}.hh h1{margin:0;font-size:24px;font-weight:800}
+.pillb,.cap{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:6px 12px;font:600 12px Vazirmatn,Tahoma,sans-serif;color:var(--cardText);cursor:pointer}
+.caps{display:flex;gap:6px;overflow-x:auto;margin:12px 0;scrollbar-width:none}.cap{flex:none;padding:5px 10px;color:var(--muted)}
+.cont2{background:var(--primary);color:var(--primaryText);border-radius:20px;padding:16px;margin-bottom:14px}
+.cl{font-size:12px;opacity:.9}.ctt{font-size:17px;font-weight:800;margin:2px 0 10px}
+.pbar{height:6px;border-radius:3px;background:rgba(255,255,255,.3)}.pbar u{display:block;height:6px;border-radius:3px;background:#fff}
+.crow{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:12px}
+.crow button{border:0;border-radius:12px;padding:9px 20px;background:#fff;color:var(--primary);font:800 13px Vazirmatn,Tahoma,sans-serif;cursor:pointer}
+.uh{display:flex;justify-content:space-between;align-items:center;margin:14px 2px 8px}.uh b{font-size:15px}
+.lr{display:flex;gap:12px;align-items:center;width:100%;margin-bottom:8px;padding:10px 12px;border-radius:16px;border:1px solid var(--border);background:var(--card);color:var(--cardText);font-family:inherit;text-align:start;cursor:pointer}
+.ln{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none;background:var(--bg2);color:var(--cardText)}
+.lt{flex:1}.lt b{display:block;font-size:14px}.lt small{color:var(--muted);font-size:12px}
+.lr.d .ln{background:var(--primary);color:var(--primaryText)}
+.lr.c{background:var(--bg2);border:2px solid var(--primary)}.lr.c .ln{background:var(--card);border:2px solid var(--primary);color:var(--primary)}
+.lr.l{background:#E3E6E8}.lr.l b{color:var(--muted)}.lr.l .ln{background:#D2D7DB;color:#5C666E}
+.lhd{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.lhd b{display:block;font-size:17px}
+.stp{display:flex;margin-bottom:14px}
+.sp{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:4px;font:600 11px Vazirmatn,Tahoma,sans-serif;color:var(--cardText);cursor:pointer}
+.sp span{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;background:var(--bg2);color:var(--muted)}
+.sp.d span{background:var(--primary);color:var(--primaryText)}.sp.a span{background:var(--card);border:2px solid var(--primary);color:var(--primary)}
+.fc{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:20px;min-height:300px;box-shadow:0 2px 0 var(--border)}
+.fct{display:flex;justify-content:space-between;align-items:center}
+.chip2{background:var(--bg2);color:var(--cardText);border-radius:10px;padding:4px 10px;font-size:12px;font-weight:700}
+.bare{border:0;background:none;font-size:24px;color:var(--primary);cursor:pointer;width:40px;height:40px}
+.fen{font-size:26px;font-weight:800;line-height:1.4;margin-top:30px;text-align:left}.fen small{font-size:12px;color:var(--muted);font-weight:400}
+.ffa{font-size:17px;color:var(--muted);margin-top:10px}
+.fnav{display:flex;gap:10px;margin-top:14px}.fnav .btn3d{min-height:50px}
+.btn3d.alt{background:var(--card);color:var(--cardText);border:1.5px solid var(--border);box-shadow:none}
+.big{font-size:19px;font-weight:800;margin-bottom:6px}
 </style>
 </head>
 <body>
 <header class="hdr"><h1 id="title">خانه</h1><button class="hbtn" id="backBtn" aria-label="بازگشت">→</button><button class="hbtn" id="homeBtn" aria-label="خانه">🏠</button></header>
 <main id="view"></main>
-<div class="quick" id="quick"><button data-go="srs" class="q1"><span class="qi">🗂️</span><span><b>مرور لغات (SRS)</b><small id="srsn"></small></span></button><button data-go="roleplay" class="q2"><span class="qi">🎙️</span><span><b>مکالمه سریع (Roleplay)</b><small>تمرین گفتاری با جمله‌های درس</small></span></button></div>
+
 <nav class="nav">
   <button data-go="home" aria-label="خانه"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg><span>خانه</span></button>
   <button data-go="review" aria-label="مرور"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="12" height="16" rx="2"/><path d="M3 8v9M21 8v9"/></svg><span>مرور</span></button>
@@ -203,7 +243,7 @@ body.home .quick{display:flex}
 
 <script>
 /* ===== هسته مشترک (در گام‌های بعد صفحه‌ها و بخش‌ها به Pages و Sections اضافه می‌شوند) ===== */
-var VER='ver107Meta';
+var VER='ver108Meta';
 var K={terms:'eng3000_terms',theme:'eng3000_theme',learned:'eng3000_learned',favs:'eng3000_favs',notes:'eng3000_notes',profile:'eng3000_profile',license:'eng3000_license'};
 var Store={
   get:function(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}},
@@ -231,7 +271,7 @@ function go(name,back){
   current=name;
   $('#title').textContent=TITLES[name]||'';
   document.body.classList.toggle('home',name==='home');
-  var NM={home:'home',learn:'home',review:'review',quiz:'review',srs:'review',roleplay:'review',progress:'progress',more:'more',notes:'more',favs:'more',all:'more'};
+  var NM={home:'home',learn:'home',learnlist:'more',review:'review',quiz:'review',srs:'review',roleplay:'review',progress:'progress',more:'more',notes:'more',favs:'more',all:'more'};
   document.querySelectorAll('.nav button').forEach(function(b){b.classList.toggle('on',b.dataset.go===NM[name]);});
   var v=$('#view');v.innerHTML='';scrollTo(0,0);
   (Pages[name]||function(el){el.innerHTML='<div class="card muted">این صفحه در دسترس نیست.</div>';})(v);
@@ -257,10 +297,10 @@ $('#closeModal').onclick=closeModal;
 $('#modal').onclick=function(e){if(e.target===this)closeModal();};
 
 /* ===== تم‌ها ===== */
-var THEMES=[['neon','نئون سبز'],['light','روشن'],['dark','تیره'],['green','سبز طبیعت'],['blue','آبی دریا'],['pink','صورتی'],['orange','نارنجی گرم'],['brown','قهوه‌ای چوبی'],['night','بنفش شب']];
+var THEMES=[['gray','توسی'],['neon','نئون سبز'],['light','روشن'],['dark','تیره'],['green','سبز طبیعت'],['blue','آبی دریا'],['pink','صورتی'],['orange','نارنجی گرم'],['brown','قهوه‌ای چوبی'],['night','بنفش شب']];
 function setTheme(t){document.documentElement.setAttribute('data-theme',t);Store.set(K.theme,t);}
 Sections.settings=function(el){
-  var cur=Store.get(K.theme,'neon');
+  var cur=Store.get(K.theme,'gray');
   el.innerHTML=THEMES.map(function(t){return '<button class="theme'+(t[0]===cur?' on':'')+'" data-t="'+t[0]+'">'+t[1]+'</button>';}).join('');
   el.querySelectorAll('.theme').forEach(function(b){b.onclick=function(){setTheme(b.dataset.t);el.querySelectorAll('.theme').forEach(function(x){x.classList.toggle('on',x===b);});};});
 };
@@ -275,6 +315,7 @@ Sections.security=function(el){
 <script src="sections.js"></script>
 <script src="pages.js"></script>
 <script src="game.js"></script>
+<script src="lesson.js"></script>
 <script src="exam.js"></script>
 </body>
 </html>

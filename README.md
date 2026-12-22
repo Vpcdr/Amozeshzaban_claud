@@ -1,4 +1,4 @@
-# 1000 جمله کاربردی انگلیسی — ver107Meta
+# 1000 جمله کاربردی انگلیسی — ver108Meta
 VPCDR Soft — V GOLDYPOIR
 
 برنامه وب فارسی (راست‌چین) برای یادگیری جملات کاربردی انگلیسی؛ بدون نیاز به سرور.
@@ -10,7 +10,7 @@ Settings → Pages → Branch: main → Save
 آدرس قوانین: https://vpcdr.github.io/English-language-instruction/terms.html
 
 ## فایل‌ها
-index.html, terms.html, theme.css, pages.js, game.js, exam.js, sections.js, manifest.json, icon-192.png, icon-512.png, VERSIONS.md, data/curriculum.json, data/s/lXXX.json (هر درس یک فایل)
+index.html, terms.html, theme.css, pages.js, game.js, lesson.js, exam.js, sections.js, manifest.json, icon-192.png, icon-512.png, VERSIONS.md, data/curriculum.json, data/s/lXXX.json (هر درس یک فایل)
 
 ## افزودن جمله
 راهنمای کامل ساختار در CONTENT-GUIDE.md است؛ هر درس فقط با افزودن فایل data/s/lXXX.json و به‌روزکردن فیلد n در data/curriculum.json اضافه می‌شود.

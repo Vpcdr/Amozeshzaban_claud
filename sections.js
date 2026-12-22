@@ -3,7 +3,7 @@ var KTG='eng3000_tg';
 function esc2(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function snapshot(){return{app:'eng3000',ver:VER,at:new Date().toISOString(),data:{
   learned:Store.get(K.learned,[]),favs:Store.get(K.favs,[]),notes:Store.get(K.notes,[]),alarms:Store.get(K.alarms,[]),studied:Store.get(K.studied,[]),wlearned:Store.get(K.wlearned,[]),exams:Store.get(K.exams,[]),
-  game:{xp:Store.get('eng3000_xp',0),streak:Store.get('eng3000_streak',null),srs:Store.get('eng3000_srs',{}),goal:Store.get('eng3000_goal',10)},profile:Store.get(K.profile,{}),theme:Store.get(K.theme,'neon')}};}
+  game:{xp:Store.get('eng3000_xp',0),streak:Store.get('eng3000_streak',null),srs:Store.get('eng3000_srs',{}),goal:Store.get('eng3000_goal',10)},profile:Store.get(K.profile,{}),theme:Store.get(K.theme,'gray')}};}
 function backupBlob(){return new Blob([JSON.stringify(snapshot(),null,1)],{type:'application/json'});}
 function backupName(){var d=new Date(),z=function(n){return('0'+n).slice(-2);};return'eng3000-backup-'+d.getFullYear()+z(d.getMonth()+1)+z(d.getDate())+'-'+z(d.getHours())+z(d.getMinutes())+'.json';}
 function readJSON(file,cb){var r=new FileReader();r.onload=function(){try{var j=JSON.parse(r.result);if(!j||j.app!=='eng3000'||!j.data)throw 0;cb(j);}catch(e){alert('فایل پشتیبان معتبر نیست.');}};r.readAsText(file);}

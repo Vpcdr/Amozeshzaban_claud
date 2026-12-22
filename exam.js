@@ -6,7 +6,7 @@ var pc=function(c,t){return t?Math.round(c*100/t):0;};
 var jdate=function(ts){var d=new Date(ts),j=g2j(d.getFullYear(),d.getMonth()+1,d.getDate());return fa(j[2])+' '+JM[j[1]-1]+' '+fa(j[0]);};
 
 /* ---- آموزش: سفر موضوعی ← درس (هر درس یک پکیج مطالعه) ---- */
-Pages.learn=function(el){
+Pages.learnlist=function(el){
   var C=window.CUR||{topics:[],lessons:[]},nav=Store.get('eng3000_nav',{t:0,l:null}),fid=Store.get(K.focus||'eng3000_focus',null);
   if(fid){localStorage.removeItem('eng3000_focus');var fs=DATA.filter(function(x){return x.id===fid;})[0];if(fs){nav.l=fs.lesson;nav.t=fs.topic;}}
   var ofT=function(t){return C.lessons.filter(function(l){return l.t===t;});};

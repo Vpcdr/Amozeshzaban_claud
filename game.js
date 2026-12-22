@@ -1,4 +1,4 @@
-/* eng3000 ver107Meta — game.js : گیمیفیکیشن (زنجیره، سپر، XP، هدف روزانه)، خانه نئونی، مرور، پیشرفت، بیشتر، SRS، مکالمه سریع */
+/* eng3000 ver108Meta — game.js : گیمیفیکیشن (زنجیره، سپر، XP، هدف روزانه)، خانه نئونی، مرور، پیشرفت، بیشتر، SRS، مکالمه سریع */
 var KG={xp:'eng3000_xp',streak:'eng3000_streak',daily:'eng3000_daily',goal:'eng3000_goal',srs:'eng3000_srs',rate:'eng3000_rate'};
 var TSHORT=['سفر','خرید','کار','سلامت','اجتماعی'];
 TITLES.review='مرور';TITLES.progress='پیشرفت';TITLES.more='بیشتر';TITLES.srs='مرور لغات';TITLES.roleplay='مکالمه سریع';
@@ -25,36 +25,36 @@ function refreshQuick(){var e=$('#srsn');if(e)e.textContent=fa(srsDue().length)+
 function sv(p){return '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';}
 var NI={done:sv('<path d="M6 12l4 4 8-8"/>'),cur:sv('<path d="M12 5l2 5 5 .5-4 3.5 1.3 5L12 16l-4.3 3 1.3-5-4-3.5 5-.5z"/>'),open:sv('<path d="M8 5l11 7-11 7z"/>'),lock:sv('<rect x="6" y="11" width="12" height="9" rx="2"/><path d="M9 11V8a3 3 0 016 0v3"/>')};
 
-/* ---- خانه ---- */
+/* ---- خانه: فهرست درس‌های ساختاریافته (طرح تأییدشده) ---- */
+function ic22(p){return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';}
 Pages.home=function(el){
   var C=window.CUR||{topics:[],lessons:[]},S=Store.get(K.studied,[]),L=Store.get(K.learned,[]),t=Store.get('eng3000_ht',0);
   if(!C.topics[t])t=0;
-  var P=Store.get(K.profile,{}),lv=level(),sk=streakNow(),xp=Store.get(KG.xp,0),rate=Store.get(KG.rate,1);
-  var goal=Store.get(KG.goal,10),sec=dailySec(),pct=Math.min(100,Math.round(sec*100/(goal*60))),mins=Math.floor(sec/60),left=Math.max(0,goal-mins);
-  var ls=C.lessons.filter(function(l){return l.t===t;}),col=(C.topics[t]||{}).color||'#22E58B',cur=null;
-  ls.forEach(function(l){if(!cur&&l.n>0&&S.indexOf(l.name)<0)cur=l;});
-  var next=C.lessons.filter(function(l){return l.n>0&&S.indexOf(l.name)<0;})[0],cont;
+  var lv=level(),sk=streakNow(),xp=Store.get(KG.xp,0),rate=Store.get(KG.rate,1),goal=Store.get(KG.goal,10),mins=Math.floor(dailySec()/60);
+  var ls=C.lessons.filter(function(l){return l.t===t;}),cur=null,done=0;
+  ls.forEach(function(l){if(S.indexOf(l.name)>-1)done++;if(!cur&&l.n>0&&S.indexOf(l.name)<0)cur=l;});
+  var next=C.lessons.filter(function(l){return l.n>0&&S.indexOf(l.name)<0;})[0],nv=Store.get('eng3000_nav',{}),cont;
   if(next){
-    var se=DATA.filter(function(x){return x.lesson===next.code;}),un=se.filter(function(x){return L.indexOf(x.id)<0;}),smp=un[0]||se[0],ix=C.lessons.filter(function(l){return l.t===next.t;}).indexOf(next)+1;
-    cont='<div class="card cont"><div class="ct"><button class="play" data-code="'+next.code+'" aria-label="ادامه درس">▶</button><div><b>ادامه درس بعدی</b><span class="muted">درس '+fa(ix)+': '+next.name+' ('+TSHORT[next.t]+')</span></div></div>'+(smp?'<div class="smp" dir="ltr">'+esc(smp.en)+'</div>':'')+'<div class="meta"><span>'+fa(un.length)+' جمله باقی‌مانده</span><span>'+fa(Math.max(1,Math.round(un.length*.3)))+' دقیقه</span></div></div>';
-  }else cont='<div class="card cont"><b>همه درس‌های موجود را خوانده‌اید</b><span class="muted"> درس‌های بیشتر به‌زودی اضافه می‌شود.</span></div>';
-  el.innerHTML=
-   '<div class="gh"><button class="av" id="av" aria-label="پروفایل">'+(P.name?esc(P.name.charAt(0)):'👤')+'<small>'+lv[0]+'</small></button><div class="gt"><b>سلام'+(P.name?'، '+esc(P.name):'')+'!</b><span>'+lv[1]+'</span></div>'+
-   '<button class="cap c1" id="c1">🔥 '+fa(sk.n)+'</button><button class="cap c2" id="c2">🛡️ '+fa(sk.shield)+'</button><button class="cap c3" id="c3">⭐ '+fa(xp)+'</button><button class="cap c4" id="c4">🔊 '+fa(rate.toFixed(1))+'x</button></div>'+
-   '<div class="card dg"><div><b>هدف روزانه</b><div class="muted">٪'+fa(pct)+' انجام شد</div><div class="gl">'+(left>0?fa(left)+' دقیقه تا تکمیل هدف امروز!':'هدف امروز کامل شد!')+'</div></div>'+ring(pct,66,fa(mins))+'</div>'+cont+
-   '<div class="sh">مسیر یادگیری</div><div class="htabs">'+C.topics.map(function(x,i){return '<button class="'+(i===t?'on':'')+'" data-t="'+i+'" style="--c:'+x.color+'">'+TSHORT[i]+'</button>';}).join('')+'</div>'+
-   '<div class="path">'+ls.map(function(l,i){var s2=S.indexOf(l.name)>-1?'done':l===cur?'cur':l.n>0?'open':'lock',off=[0,50,86,50,0,50][i%6];
-     var sub=s2==='done'?'<em class="ok">٪۱۰۰ تکمیل شد</em>':s2==='cur'?'<em class="tag">گره فعلی</em><em>'+fa(l.n)+' از ۱۰۰ جمله</em>':s2==='open'?'<em>'+fa(l.n)+' جمله</em>':'<em>به‌زودی</em>';
-     return '<button class="nd '+s2+'" style="margin-inline-start:'+off+'px;--c:'+col+'" data-code="'+l.code+'" data-st="'+s2+'"><span class="ci">'+NI[s2]+'</span><span class="nl"><b>'+l.name+'</b>'+sub+'</span></button>';}).join('')+'</div>';
-  function open(code,tt){Store.set('eng3000_nav',{t:tt,l:code,m:'s'});go('learn');}
-  $('#av',el).onclick=function(){openSection('profile');};
-  $('#c1',el).onclick=function(){go('progress');};$('#c3',el).onclick=function(){go('progress');};
+    var se=DATA.filter(function(x){return x.lesson===next.code;}),ln=se.filter(function(x){return L.indexOf(x.id)>-1;}).length,ix=C.lessons.filter(function(x){return x.t===next.t;}).indexOf(next)+1,
+    stp=(nv.l===next.code&&nv.st!=null)?nv.st+1:1,p=se.length?Math.round(ln*100/se.length):0;
+    cont='<div class="cont2"><div class="cl">ادامه یادگیری</div><div class="ctt">درس '+fa(ix)+': '+next.name+'</div><div class="pbar"><u style="width:'+Math.max(4,p)+'%"></u></div><div class="crow"><span>مرحله '+fa(stp)+' از ۴ · '+['واژگان','جمله‌ها','تمرین','تأیید'][stp-1]+'</span><button id="go">ادامه</button></div></div>';
+  }else cont='<div class="cont2"><div class="ctt">همه درس‌های موجود را خوانده‌اید</div><div class="cl">درس‌های بیشتر به‌زودی اضافه می‌شود.</div></div>';
+  var CHK=ic22('<path d="M6 12l4 4 8-8"/>'),LCK=ic22('<rect x="6" y="11" width="12" height="9" rx="2"/><path d="M9 11V8a3 3 0 016 0v3"/>');
+  var rows=ls.map(function(l,i){
+    var s2=S.indexOf(l.name)>-1?'d':l===cur?'c':l.n>0?'o':'l',
+    meta=s2==='d'?fa(l.n)+' جمله'+(l.w?' · '+fa(l.w)+' واژه':''):s2==='c'?fa(l.n)+' از ۱۰۰ جمله · ۴ مرحله':s2==='o'?fa(l.n)+' جمله':'به‌زودی';
+    return '<button class="lr '+s2+'" data-code="'+l.code+'" data-st="'+s2+'"><span class="ln">'+(s2==='d'?CHK:s2==='l'?LCK:fa(i+1))+'</span><span class="lt"><b>'+l.name+'</b><small>'+meta+'</small></span></button>';}).join('');
+  el.innerHTML='<div class="hh"><div><h1>درس‌ها</h1><div class="mu">'+lv[1]+' ('+lv[0]+')</div></div><button class="pillb" id="gp">'+fa(mins)+' از '+fa(goal)+' دقیقه</button></div>'+
+   '<div class="caps"><button class="cap" id="c1">زنجیره: '+fa(sk.n)+' روز</button><button class="cap" id="c2">سپر: '+fa(sk.shield)+'</button><button class="cap" id="c3">XP: '+fa(xp)+'</button><button class="cap" id="c4">صدا: '+fa(rate.toFixed(1))+'x</button></div>'+cont+
+   '<div class="htabs">'+C.topics.map(function(x,i){return '<button class="'+(i===t?'on':'')+'" data-t="'+i+'">'+TSHORT[i]+'</button>';}).join('')+'</div>'+
+   '<div class="uh"><b>'+((C.topics[t]||{}).name||'')+'</b><span class="mu">'+fa(done)+' از '+fa(ls.length)+' درس</span></div>'+rows;
+  function open(code,tt){var n=Store.get('eng3000_nav',{});if(n.l!==code)n={t:tt,l:code};Store.set('eng3000_nav',n);go('learn');}
+  $('#gp',el).onclick=function(){go('progress');};$('#c1',el).onclick=function(){go('progress');};$('#c3',el).onclick=function(){go('progress');};
   $('#c2',el).onclick=function(){alert('سپر محافظ: اگر یک روز را از دست بدهید، زنجیره شما حفظ می‌شود. هر ۷ روز پیاپی یک سپر جدید می‌گیرید.');};
-  $('#c4',el).onclick=function(){var r=[.8,1,1.2],n=r[(r.indexOf(Store.get(KG.rate,1))+1)%3];Store.set(KG.rate,n);this.textContent='🔊 '+fa(n.toFixed(1))+'x';speak('Hello');};
+  $('#c4',el).onclick=function(){var r=[.8,1,1.2],n=r[(r.indexOf(Store.get(KG.rate,1))+1)%3];Store.set(KG.rate,n);this.textContent='صدا: '+fa(n.toFixed(1))+'x';speak('Hello');};
   el.querySelectorAll('.htabs button').forEach(function(b){b.onclick=function(){Store.set('eng3000_ht',+b.dataset.t);go('home');};});
-  el.querySelectorAll('.nd').forEach(function(b){b.onclick=function(){if(b.dataset.st==='lock')alert('جمله‌های این درس به‌زودی افزوده می‌شود.');else open(b.dataset.code,t);};});
-  var pl=$('.play',el);if(pl)pl.onclick=function(){open(next.code,next.t);};
-  refreshQuick();
+  el.querySelectorAll('.lr').forEach(function(b){b.onclick=function(){if(b.dataset.st==='l')alert('جمله‌های این درس به‌زودی افزوده می‌شود.');else open(b.dataset.code,t);};});
+  var g=$('#go',el);if(g)g.onclick=function(){open(next.code,next.t);};
 };
 
 /* ---- مرور (مرکز تمرین) ---- */
@@ -114,7 +114,7 @@ Pages.progress=function(el){
 
 /* ---- بیشتر (جایگزین منوی کناری) ---- */
 Pages.more=function(el){
-  var M=[['📚','آموزش','go','learn'],['🗒️','یادداشت و آلارم','go','notes'],['⭐','علاقمندی‌ها','go','favs'],['🔠','همه جمله‌ها','go','all'],['👤','پروفایل','sec','profile'],['🎨','تنظیمات (تم‌ها)','sec','settings'],['🔑','لایسنس','sec','license'],['🛡️','امنیت','sec','security'],['💾','پشتیبان','sec','backup'],['🔀','تجمیع','sec','merge'],['❓','راهنما','sec','help'],['📞','ارتباط','sec','contact'],['ℹ️','درباره','sec','about']];
+  var M=[['📚','درس فعلی','go','learn'],['🔍','فهرست و جستجو','go','learnlist'],['🗒️','یادداشت و آلارم','go','notes'],['⭐','علاقمندی‌ها','go','favs'],['🔠','همه جمله‌ها','go','all'],['👤','پروفایل','sec','profile'],['🎨','تنظیمات (تم‌ها)','sec','settings'],['🔑','لایسنس','sec','license'],['🛡️','امنیت','sec','security'],['💾','پشتیبان','sec','backup'],['🔀','تجمیع','sec','merge'],['❓','راهنما','sec','help'],['📞','ارتباط','sec','contact'],['ℹ️','درباره','sec','about']];
   el.innerHTML='<div class="mg">'+M.map(function(m,i){return '<button class="mt" data-i="'+i+'"><span>'+m[0]+'</span>'+m[1]+'</button>';}).join('')+'</div>';
   el.querySelectorAll('.mt').forEach(function(b){b.onclick=function(){var m=M[+b.dataset.i];m[2]==='go'?go(m[3]):openSection(m[3]);};});
 };
